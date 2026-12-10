@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26년 연말정산 유형 CHECK LIST</title>
+<meta name="claude:search" content="연말정산 서류 제출 유형을 예/아니오 질문으로 안내하는 체크리스트 페이지입니다. 중도 입사 여부, 이전 회사 근무 여부, 중소기업 청년 소득세 감면 신청 여부에 답하면 A, B, C 유형과 1차·2차 제출일, 제출서류가 나옵니다. 흰 바탕에 둥근 카드와 검정 버튼으로 이루어진 단순한 질문 흐름 화면입니다. 다른 이름: 연말정산 유형 체크리스트, 서류 제출 가이드.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #111111;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --soft: #f3f4f6;
+    --panel: #f9fafb;
+    --card: #ffffff;
+    --yes-bg: #111111;
+    --yes-fg: #ffffff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115;
+      --fg: #f3f4f6;
+      --muted: #9ca3af;
+      --line: #2a2f3a;
+      --soft: #1b1f27;
+      --panel: #161a21;
+      --card: #14181f;
+      --yes-bg: #f3f4f6;
+      --yes-fg: #111111;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115;
+    --fg: #f3f4f6;
+    --muted: #9ca3af;
+    --line: #2a2f3a;
+    --soft: #1b1f27;
+    --panel: #161a21;
+    --card: #14181f;
+    --yes-bg: #f3f4f6;
+    --yes-fg: #111111;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+
+  html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+  }
+
+  .wrap { width: 100%; max-width: 960px; }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .badge {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .row { display: flex; gap: 10px; }
+
+  button {
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--fg);
+    min-height: 44px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    cursor: pointer;
+  }
+  button.yes { background: var(--yes-bg); color: var(--yes-fg); border: 0; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .hint { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .q { margin: 6px 0 14px; font-size: 24px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
+  .answers { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .result-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 14px;
+    font-size: 21px;
+    font-weight: 900;
+  }
+  .result-title::before {
+    content: "";
+    flex: none;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--fg);
+  }
+
+  .step, .mail {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 11px;
+    margin-bottom: 10px;
+  }
+  .step { background: var(--panel); }
+  .step h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+  .step p { margin: 0 0 4px 69px; font-size: 14.5px; font-weight: 700; word-break: keep-all; }
+  .step p:last-child { margin-bottom: 0; }
+
+  .mail { padding: 12px; background: var(--card); }
+  .mail p { margin: 0; font-size: 15px; font-weight: 600; word-break: break-all; }
+  .mail a { color: inherit; font-weight: 800; text-decoration: underline; }
+
+  .again { margin-top: 4px; }
+
+  .history { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .history .label { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .chip b { font-weight: 800; }
+
+  @media (max-width: 560px) {
+    body { padding: 16px; }
+    .q { font-size: 21px; }
+    .step p { margin-left: 14px; }
+    .row { width: 100%; }
+    .row button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="title"><span class="badge">YES / NO</span><span>연말정산 유형 CHECK LIST</span></div>
+    <div class="row">
+      <button type="button" class="ghost" id="back">← 이전</button>
+      <button type="button" class="ghost" id="reset">처음으로</button>
+    </div>
+  </div>
+  <div class="card" id="card" aria-live="polite"></div>
+</div>
+
+<script>
+/* ============================================================
+   내용 수정은 이 데이터 블록만 고치면 됩니다.
+   - NODES: 질문 흐름 (yes / no 에 다음 질문 id 를 쓰고, 결과는 앞에 # 을 붙임)
+   - RESULTS: 결과 유형별 제출 안내
+   ============================================================ */
+const START = 'q1';
+
+const SECOND_STEP = {
+  title: '2차 제출',
+  date: '1월 20일 ~ 1월 29일',
+  docs: '구글폼, 홈텍스(연말정산 자료), 등본 및 기타 해당되는 서류'
+};
+
+const MAIL = {
+  address: 'payroll@thesmc.co.kr',
+  addressLabel: '📩 피플 3셀 메일주소 : ',
+  subjectLabel: '💌 메일 제목 : ',
+  subject: '[연말정산] _____________________'
+};
+
+const NODES = {
+  q1:  { q: '26년 중도 입사자 인가요?',                          yes: 'q2',      no: 'q5' },
+  q2:  { q: '26년에 근무한 이전(종전) 회사가 있나요?',            yes: 'q3',      no: 'q4' },
+  q3:  { q: '이전 회사에서 중소기업 청년 소득세 감면을 신청하셨나요?', yes: '#AB_FULL', no: 'q3b' },
+  q3b: { q: '중소기업 청년 소득세 감면을 신청하실 건가요?',         yes: '#AB',     no: '#A' },
+  q4:  { q: '중소기업 청년 소득세 감면을 신청하실 건가요?',         yes: '#B',      no: '#C' },
+  q5:  { q: '중소기업 청년 소득세 감면을 신청하실 건가요?',         yes: 'q6',      no: '#C' },
+  q6:  { q: '이전에 신청한 이력이 있나요?',                       yes: '#C',      no: '#B' }
+};
+
+const RESULTS = {
+  AB_FULL: {
+    type: 'A + B 유형',
+    steps: [
+      { title: '1차 제출', date: '12월 31일까지',
+        docs: '전직장근로소득 원천징수영수증, 중소기업 청년 소득세 감면명세서(홈택스) 및 신청서(첨부파일)' },
+      SECOND_STEP
+    ]
+  },
+  AB: {
+    type: 'A + B 유형',
+    steps: [
+      { title: '1차 제출', date: '12월 31일까지',
+        docs: '전직장근로소득 원천징수영수증, 중소기업 청년 소득세 감면신청서(첨부파일)' },
+      SECOND_STEP
+    ]
+  },
+  A: {
+    type: 'A 유형',
+    steps: [
+      { title: '1차 제출', date: '12월 31일까지', docs: '전직장근로소득 원천징수영수증' },
+      SECOND_STEP
+    ]
+  },
+  B: {
+    type: 'B 유형',
+    steps: [
+      { title: '1차 제출', date: '12월 31일까지', docs: '중소기업 청년 소득세 감면 신청서(첨부파일)' },
+      SECOND_STEP
+    ]
+  },
+  C: {
+    type: 'C 유형',
+    steps: [
+      { title: '제출', date: SECOND_STEP.date, docs: SECOND_STEP.docs }
+    ]
+  }
+};
+
+/* ============================ 동작 코드 ============================ */
+const card = document.getElementById('card');
+const backBtn = document.getElementById('back');
+const resetBtn = document.getElementById('reset');
+
+let history = []; // [{ id, answer }]  answer: '예' | '아니오'
+
+function currentTarget() {
+  let target = START;
+  for (const h of history) target = NODES[h.id][h.answer === '예' ? 'yes' : 'no'];
+  return target;
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function renderHistory() {
+  if (!history.length) return null;
+  const box = el('div', 'history');
+  box.appendChild(el('p', 'label', '진행 기록'));
+  const chips = el('div', 'chips');
+  for (const h of history) {
+    const chip = el('span', 'chip');
+    chip.appendChild(document.createTextNode(NODES[h.id].q + ' \u2192 '));
+    chip.appendChild(el('b', null, h.answer));
+    chips.appendChild(chip);
+  }
+  box.appendChild(chips);
+  return box;
+}
+
+function renderQuestion(id) {
+  card.replaceChildren();
+  card.appendChild(el('p', 'hint', '아래 버튼을 눌러 진행해 주세요.'));
+  card.appendChild(el('h2', 'q', NODES[id].q));
+
+  const answers = el('div', 'answers');
+  const yes = el('button', 'yes', '예');
+  const no = el('button', 'no', '아니오');
+  yes.type = no.type = 'button';
+  yes.addEventListener('click', () => answer(id, '예'));
+  no.addEventListener('click', () => answer(id, '아니오'));
+  answers.append(yes, no);
+  card.appendChild(answers);
+
+  const hist = renderHistory();
+  if (hist) card.appendChild(hist);
+}
+
+function renderResult(key) {
+  const r = RESULTS[key];
+  card.replaceChildren();
+  card.appendChild(el('p', 'hint', '최종 결과'));
+  card.appendChild(el('h2', 'result-title', r.type));
+
+  for (const s of r.steps) {
+    const box = el('section', 'step');
+    box.appendChild(el('h3', null, s.title));
+    box.appendChild(el('p', null, '제출일 : ' + s.date));
+    box.appendChild(el('p', null, '제출서류 : ' + s.docs));
+    card.appendChild(box);
+  }
+
+  const mail = el('section', 'mail');
+  const p1 = el('p');
+  p1.appendChild(document.createTextNode(MAIL.addressLabel));
+  const a = el('a', null, MAIL.address);
+  a.href = 'mailto:' + MAIL.address;
+  p1.appendChild(a);
+  mail.appendChild(p1);
+  mail.appendChild(el('p', null, MAIL.subjectLabel + MAIL.subject));
+  card.appendChild(mail);
+
+  const again = el('button', 'again', '다시 하기');
+  again.type = 'button';
+  again.addEventListener('click', reset);
+  card.appendChild(again);
+
+  const hist = renderHistory();
+  if (hist) card.appendChild(hist);
+}
+
+function render() {
+  const target = currentTarget();
+  if (target.charAt(0) === '#') renderResult(target.slice(1));
+  else renderQuestion(target);
+  backBtn.disabled = history.length === 0;
+}
+
+function answer(id, value) {
+  history.push({ id, answer: value });
+  render();
+}
+
+function back() {
+  if (history.length) { history.pop(); render(); }
+}
+
+function reset() {
+  history = [];
+  render();
+}
+
+backBtn.addEventListener('click', back);
+resetBtn.addEventListener('click', reset);
+render();
+</script>
+</body>
+</html>
